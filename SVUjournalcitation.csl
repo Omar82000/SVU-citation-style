@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0">
   <info>
-    <title>Custom Bold Authors & Year</title>
+    <title>Custom Bold Authors &amp; Year</title>
     <id>http://www.zotero.org/styles/custom-bold-authors-year</id>
     <link href="http://www.zotero.org/styles/custom-bold-authors-year" rel="self"/>
   </info>
@@ -9,13 +9,13 @@
   <!-- Macros -->
   <macro name="author">
     <names variable="author" et-al-min="7" et-al-use-first="6" delimiter=", ">
-      <name initialize-with=". " font-weight="bold"/>
+      <name initialize-with=". "/>
     </names>
   </macro>
 
   <macro name="issued-year">
     <date variable="issued">
-      <date-part name="year" font-weight="bold"/>
+      <date-part name="year"/>
     </date>
   </macro>
 
@@ -29,9 +29,7 @@
     <layout suffix="." delimiter=". ">
       <group delimiter=". ">
         <text macro="author"/>
-        <group font-weight="bold">
-          <text prefix=" (" macro="issued-year" suffix=")"/>
-        </group>
+        <text prefix=" (" macro="issued-year" suffix=")"/>
         <text variable="title"/>
         <text variable="container-title"/>
       </group>
@@ -50,7 +48,7 @@
       <key macro="issued-year"/>
     </sort>
     <layout prefix="(" suffix=")" delimiter="; ">
-      <group font-weight="bold" delimiter=" ">
+      <group delimiter=" ">
         <text macro="author"/>
         <text macro="issued-year"/>
       </group>
