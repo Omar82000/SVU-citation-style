@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0">
+  <info>
+    <title>Custom Bold Authors & Year</title>
+    <id>http://www.zotero.org/styles/custom-bold-authors-year</id>
+    <link href="http://www.zotero.org/styles/custom-bold-authors-year" rel="self"/>
+  </info>
+
+  <!-- Macros -->
+  <macro name="author">
+    <names variable="author" et-al-min="7" et-al-use-first="6" delimiter=", ">
+      <name initialize-with=". " font-weight="bold"/>
+    </names>
+  </macro>
+
+  <macro name="issued-year">
+    <date variable="issued">
+      <date-part name="year" font-weight="bold"/>
+    </date>
+  </macro>
+
+  <!-- Bibliography -->
+  <bibliography>
+    <sort>
+      <key macro="author"/>
+      <key macro="issued-year"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix="." delimiter=". ">
+      <group delimiter=". ">
+        <text macro="author"/>
+        <group font-weight="bold">
+          <text prefix=" (" macro="issued-year" suffix=")"/>
+        </group>
+        <text variable="title"/>
+        <text variable="container-title"/>
+      </group>
+      <group delimiter="">
+        <text variable="volume"/>
+        <text variable="issue" prefix=" (" suffix="): "/>
+      </group>
+      <text variable="page"/>
+    </layout>
+  </bibliography>
+
+  <!-- In-text citations -->
+  <citation>
+    <sort>
+      <key macro="author"/>
+      <key macro="issued-year"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group font-weight="bold" delimiter=" ">
+        <text macro="author"/>
+        <text macro="issued-year"/>
+      </group>
+    </layout>
+  </citation>
+</style>
